@@ -65,8 +65,8 @@ Thumbs.db
 *.log
 logs/
 
-# Claude Code local settings
-.claude/settings.local.json
+# Claude Code
+.claude/
 
 #docs
 README.md
