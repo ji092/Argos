@@ -6,11 +6,13 @@ import DetectionLog from '../components/DetectionLog';
 import LogDetailModal from '../components/LogDetailModal';
 
 const TYPE_LABEL = {
-  fire: { text: '🔥 화재', cls: 'badge-fire' },
-  smoke: { text: '💨 연기', cls: 'badge-smoke' },
-  stopped_vehicle: { text: '🚗 정차차량', cls: 'badge-stopped' },
-  congestion: { text: '🚦 차량정체', cls: 'badge-congestion' },
-  normal: { text: '✅ 정상', cls: 'badge-active' },
+  fire: { text: '화재', cls: 'badge-fire' },
+  smoke: { text: '연기', cls: 'badge-smoke' },
+  stopped_vehicle: { text: '정차차량', cls: 'badge-stopped' },
+  congestion: { text: '차량정체', cls: 'badge-congestion' },
+  danger_stopped: { text: '위험정차', cls: 'badge-danger' },
+  wrong_way: { text: '이상주행', cls: 'badge-wrongway' },
+  normal: { text: '정상', cls: 'badge-active' },
 };
 
 export default function CctvStream() {
@@ -183,10 +185,10 @@ export default function CctvStream() {
                 {cctv?.name || `CCTV #${cctvId}`}
               </h2>
               <div style={{ color: 'var(--text-secondary)', fontSize: '0.875rem', marginBottom: '4px' }}>
-                📍 {cctv?.location}
+                {cctv?.location}
               </div>
               <div style={{ color: 'var(--text-secondary)', fontSize: '0.875rem' }}>
-                🗺 {cctv?.region}
+                {cctv?.region}
               </div>
             </div>
 
@@ -203,17 +205,17 @@ export default function CctvStream() {
                     gap: 8, color: '#16a34a', fontWeight: 600, fontSize: '0.9rem',
                   }}>
                     <span style={{ width: 8, height: 8, borderRadius: '50%', background: '#16a34a', display: 'inline-block', animation: 'pulse 1.2s infinite' }} />
-                    🤖 자동 감지 중
+                    자동 감지 중
                   </div>
                 ) : !detecting ? (
                   <button onClick={handleStartDetection} disabled={loading} className="btn btn-primary"
                     style={{ flex: 1, justifyContent: 'center', padding: '14px' }}>
-                    {loading ? <span className="spinner" style={{ width: 18, height: 18, borderWidth: 2 }} /> : '🚀 감지 시작'}
+                    {loading ? <span className="spinner" style={{ width: 18, height: 18, borderWidth: 2 }} /> : '감지 시작'}
                   </button>
                 ) : (
                   <button onClick={handleStopDetection} disabled={loading} className="btn btn-danger"
                     style={{ flex: 1, justifyContent: 'center', padding: '14px' }}>
-                    {loading ? <span className="spinner" style={{ width: 18, height: 18, borderWidth: 2 }} /> : '⏹ 감지 종료'}
+                    {loading ? <span className="spinner" style={{ width: 18, height: 18, borderWidth: 2 }} /> : '감지 종료'}
                   </button>
                 )
               ) : (
@@ -223,7 +225,7 @@ export default function CctvStream() {
                   background: '#f1f5f9', border: '1px solid #e2e8f0',
                   color: '#94a3b8', fontWeight: 600, fontSize: '0.9rem', cursor: 'not-allowed',
                 }}>
-                  🔒 감지 시작 (개발 중)
+                  감지 시작 (개발 중)
                 </button>
               )}
             </div>

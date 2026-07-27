@@ -2,11 +2,14 @@ import { formatDistanceToNow } from 'date-fns';
 import { ko } from 'date-fns/locale';
 
 const TYPE_CONFIG = {
-  fire:            { icon: '🔥', text: '화재',     cls: 'badge-fire' },
-  smoke:           { icon: '💨', text: '연기',     cls: 'badge-smoke' },
-  stopped_vehicle: { icon: '🚗', text: '정차차량', cls: 'badge-stopped' },
-  congestion:      { icon: '🚦', text: '차량정체', cls: 'badge-congestion' },
+  fire:            { text: '화재',     cls: 'badge-fire' },
+  smoke:           { text: '연기',     cls: 'badge-smoke' },
+  stopped_vehicle: { text: '정차차량', cls: 'badge-stopped' },
+  congestion:      { text: '차량정체', cls: 'badge-congestion' },
+  danger_stopped:  { text: '위험정차', cls: 'badge-danger' },
+  wrong_way:       { text: '이상주행', cls: 'badge-wrongway' },
 };
+const UNKNOWN_TYPE_CONFIG = { text: '이상 감지', cls: 'badge-inactive' };
 
 function CameraBtn({ onClick }) {
   return (
@@ -62,7 +65,7 @@ export default function DetectionLog({ logs = [], compact = false, onDetail }) {
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
         {logs.map(log => {
-          const cfg = TYPE_CONFIG[log.type] || TYPE_CONFIG.fire;
+          const cfg = TYPE_CONFIG[log.type] || UNKNOWN_TYPE_CONFIG;
           return (
             <div
               key={log.id}
@@ -76,7 +79,6 @@ export default function DetectionLog({ logs = [], compact = false, onDetail }) {
                 border: '1px solid var(--border)',
               }}
             >
-              <span style={{ fontSize: '1.1rem', flexShrink: 0 }}>{cfg.icon}</span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
                   <span className={`badge ${cfg.cls}`} style={{ fontSize: '0.7rem', padding: '1px 7px' }}>
@@ -116,12 +118,12 @@ export default function DetectionLog({ logs = [], compact = false, onDetail }) {
         </thead>
         <tbody>
           {logs.map(log => {
-            const cfg = TYPE_CONFIG[log.type] || TYPE_CONFIG.fire;
+            const cfg = TYPE_CONFIG[log.type] || UNKNOWN_TYPE_CONFIG;
             return (
               <tr key={log.id}>
                 <td>
                   <span className={`badge ${cfg.cls}`}>
-                    {cfg.icon} {cfg.text}
+                    {cfg.text}
                   </span>
                 </td>
                 <td style={{ color: 'var(--text-secondary)', maxWidth: '200px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>

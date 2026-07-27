@@ -3,14 +3,17 @@ import { formatDistanceToNow } from 'date-fns';
 import { ko } from 'date-fns/locale';
 
 const TYPE_CONFIG = {
-  fire:            { icon: '🔥', text: '화재',     cls: 'badge-fire',       bg: 'rgba(239,68,68,0.08)',      border: 'rgba(239,68,68,0.25)' },
-  smoke:           { icon: '💨', text: '연기',     cls: 'badge-smoke',      bg: 'rgba(148,163,184,0.08)',    border: 'rgba(148,163,184,0.2)' },
-  stopped_vehicle: { icon: '🚗', text: '정차차량', cls: 'badge-stopped',    bg: 'rgba(245,158,11,0.08)',     border: 'rgba(245,158,11,0.25)' },
-  congestion:      { icon: '🚦', text: '차량정체', cls: 'badge-congestion', bg: 'rgba(249,115,22,0.08)',     border: 'rgba(249,115,22,0.25)' },
+  fire:            { text: '화재',     cls: 'badge-fire',       bg: 'rgba(239,68,68,0.08)',      border: 'rgba(239,68,68,0.25)' },
+  smoke:           { text: '연기',     cls: 'badge-smoke',      bg: 'rgba(148,163,184,0.08)',    border: 'rgba(148,163,184,0.2)' },
+  stopped_vehicle: { text: '정차차량', cls: 'badge-stopped',    bg: 'rgba(245,158,11,0.08)',     border: 'rgba(245,158,11,0.25)' },
+  congestion:      { text: '차량정체', cls: 'badge-congestion', bg: 'rgba(249,115,22,0.08)',     border: 'rgba(249,115,22,0.25)' },
+  danger_stopped:  { text: '위험정차', cls: 'badge-danger',     bg: 'rgba(239,68,68,0.08)',      border: 'rgba(239,68,68,0.25)' },
+  wrong_way:       { text: '이상주행', cls: 'badge-wrongway',   bg: 'rgba(239,68,68,0.08)',      border: 'rgba(239,68,68,0.25)' },
 };
+const UNKNOWN_TYPE_CONFIG = { text: '이상 감지', cls: 'badge-inactive', bg: 'rgba(148,163,184,0.08)', border: 'rgba(148,163,184,0.2)' };
 
 function AlertItem({ alert, onDismiss, onDetail }) {
-  const cfg = TYPE_CONFIG[alert.type] || TYPE_CONFIG.fire;
+  const cfg = TYPE_CONFIG[alert.type] || UNKNOWN_TYPE_CONFIG;
   const timeAgo = formatDistanceToNow(new Date(alert.detected_at), { addSuffix: true, locale: ko });
   const hasSnapshot = !!alert.snapshot_path;
 
@@ -51,7 +54,6 @@ function AlertItem({ alert, onDismiss, onDetail }) {
       </div>
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-        <span style={{ fontSize: '1.2rem' }}>{cfg.icon}</span>
         <span className={`badge ${cfg.cls}`}>{cfg.text} 감지</span>
       </div>
 

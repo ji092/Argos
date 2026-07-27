@@ -3,11 +3,14 @@ import { useEffect } from 'react';
 const BASE_URL = process.env.REACT_APP_API_URL || 'http://localhost:5000';
 
 const TYPE_CONFIG = {
-  fire:            { icon: '🔥', text: '화재 감지',     color: 'var(--accent-red)' },
-  smoke:           { icon: '💨', text: '연기 감지',     color: 'var(--text-secondary)' },
-  stopped_vehicle: { icon: '🚗', text: '정차차량 감지', color: 'var(--accent-yellow)' },
-  congestion:      { icon: '🚦', text: '차량정체 감지', color: 'var(--accent-orange)' },
+  fire:            { text: '화재 감지',     color: 'var(--accent-red)' },
+  smoke:           { text: '연기 감지',     color: 'var(--text-secondary)' },
+  stopped_vehicle: { text: '정차차량 감지', color: 'var(--accent-yellow)' },
+  congestion:      { text: '차량정체 감지', color: 'var(--accent-orange)' },
+  danger_stopped:  { text: '위험 정차 감지', color: 'var(--accent-red)' },
+  wrong_way:       { text: '이상주행 감지', color: 'var(--accent-red)' },
 };
+const UNKNOWN_TYPE_CONFIG = { text: '이상 감지', color: 'var(--text-secondary)' };
 
 function formatDateTime(isoStr) {
   try {
@@ -34,7 +37,7 @@ function InfoBox({ label, value, accent }) {
 }
 
 export default function LogDetailModal({ log, onClose }) {
-  const cfg = TYPE_CONFIG[log.type] || TYPE_CONFIG.fire;
+  const cfg = TYPE_CONFIG[log.type] || UNKNOWN_TYPE_CONFIG;
 
   // log_id: AlertPanel에서 'db-N' 형태로 덮어쓴 경우 대비, 원본 numeric ID 보존
   const numericId = log.log_id ?? (typeof log.id === 'number' ? log.id : null);
@@ -84,7 +87,6 @@ export default function LogDetailModal({ log, onClose }) {
           position: 'sticky', top: 0, background: 'var(--bg-card)', zIndex: 1,
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <span style={{ fontSize: '1.5rem', lineHeight: 1 }}>{cfg.icon}</span>
             <div>
               <div style={{ fontWeight: 700, fontSize: '0.95rem', color: cfg.color }}>{cfg.text}</div>
               <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginTop: '2px' }}>
@@ -133,7 +135,7 @@ export default function LogDetailModal({ log, onClose }) {
           <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
             <InfoBox label="감지 CCTV" value={log.cctv_name || `CCTV #${log.cctv_id}`} />
             <InfoBox label="감지 시각" value={formatDateTime(log.detected_at)} />
-            <InfoBox label="감지 유형" value={`${cfg.icon} ${cfg.text}`} />
+            <InfoBox label="감지 유형" value={cfg.text} />
             <InfoBox label="신뢰도" value={`${confidencePct}%`} accent={confidenceColor} />
           </div>
 

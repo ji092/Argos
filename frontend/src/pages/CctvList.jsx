@@ -5,10 +5,12 @@ import { cctvApi, logsApi } from '../utils/api';
 import { subscribeToAlerts } from '../utils/socket';
 
 const TYPE_META = {
-  fire:            { label: '화재',    color: '#ef4444', bg: '#fee2e2', icon: '🔥' },
-  smoke:           { label: '연기',    color: '#f97316', bg: '#ffedd5', icon: '💨' },
-  stopped_vehicle: { label: '정차차량', color: '#b45309', bg: '#fef9c3', icon: '🚗' },
-  congestion:      { label: '차량정체', color: '#1d4ed8', bg: '#dbeafe', icon: '🚦' },
+  fire:            { label: '화재',    color: '#ef4444', bg: '#fee2e2' },
+  smoke:           { label: '연기',    color: '#f97316', bg: '#ffedd5' },
+  stopped_vehicle: { label: '정차차량', color: '#b45309', bg: '#fef9c3' },
+  congestion:      { label: '차량정체', color: '#1d4ed8', bg: '#dbeafe' },
+  danger_stopped:  { label: '위험정차', color: '#dc2626', bg: '#fee2e2' },
+  wrong_way:       { label: '이상주행', color: '#dc2626', bg: '#fee2e2' },
 };
 
 const STATUS_BADGE = {
@@ -191,7 +193,7 @@ export default function CctvList() {
                     background: viewMode === 'map' ? '#f0fdf4' : 'white',
                     color: viewMode === 'map' ? '#10b981' : '#64748b',
                   }}
-                >🗺 지도</button>
+                >지도</button>
                 <button
                   onClick={() => { if (selectedCctv) setViewMode('stream'); }}
                   style={{
@@ -200,7 +202,7 @@ export default function CctvList() {
                     background: viewMode === 'stream' ? '#f0fdf4' : 'white',
                     color: viewMode === 'stream' ? '#10b981' : '#94a3b8',
                   }}
-                >📹 영상</button>
+                >영상</button>
               </div>
             </div>
 
@@ -239,7 +241,7 @@ export default function CctvList() {
                   display: 'flex', alignItems: 'center', justifyContent: 'space-between',
                   padding: '0 20px',
                 }}>
-                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>📍 {selectedCctv.location}</span>
+                  <span style={{ fontSize: '0.8rem', color: '#64748b' }}>{selectedCctv.location}</span>
                   <button
                     onClick={() => navigate(`/cctv/${selectedCctv.id}`)}
                     className="btn btn-primary"
@@ -344,7 +346,7 @@ export default function CctvList() {
               </thead>
               <tbody>
                 {incidents.map((inc, idx) => {
-                  const meta = TYPE_META[inc.type] || { label: inc.type, color: '#64748b', bg: '#f1f5f9', icon: '⚠️' };
+                  const meta = TYPE_META[inc.type] || { label: inc.type, color: '#64748b', bg: '#f1f5f9' };
                   const time = inc.detected_at
                     ? new Date(inc.detected_at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' })
                     : '-';
@@ -362,7 +364,7 @@ export default function CctvList() {
                           padding: '3px 9px', borderRadius: 6, fontSize: '0.75rem', fontWeight: 700,
                           background: meta.bg, color: meta.color,
                         }}>
-                          {meta.icon} {meta.label}
+                          {meta.label}
                         </span>
                       </td>
                       <td style={{ fontWeight: 600, fontSize: '0.83rem' }}>

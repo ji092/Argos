@@ -6,6 +6,7 @@ import eventlet
 eventlet.monkey_patch()
 
 import os
+import sys
 from flask import Flask
 from flask_cors import CORS
 from flask_jwt_extended import JWTManager
@@ -97,6 +98,21 @@ def _alert_broadcaster():
 if __name__ == "__main__":
     import threading
     from services.scheduler import start_scheduler
+
+    # Windows에서 ultralytics(torch CUDA 조회) 임포트 시 원인 불명의 자식 프로세스가
+    # 동일 스크립트를 재실행하는 현상이 관측됨 — 부모/자식 둘 다 여기 도달하면
+    # ITS API 호출·감지 세션·알림이 전부 중복 발생하므로, 파일 락으로 한쪽만 통과시킴.
+    # msvcrt.locking은 OS가 파일 핸들에 직접 거는 락이라 프로세스 종료/크래시 시
+    # 자동 해제됨(잔여 락파일로 인한 재기동 불가 문제 없음).
+    if sys.platform == "win32":
+        import msvcrt
+        _lock_path = os.path.join(os.path.dirname(__file__), ".backend.lock")
+        _lock_file = open(_lock_path, "a+")
+        try:
+            msvcrt.locking(_lock_file.fileno(), msvcrt.LK_NBLCK, 1)
+        except OSError:
+            print("[app] 이미 실행 중인 백엔드 인스턴스 감지(락 파일) — 중복 초기화 방지를 위해 이 프로세스는 종료합니다.", flush=True)
+            raise SystemExit(0)
 
     with app.app_context():
         db.create_all()

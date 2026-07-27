@@ -5,13 +5,13 @@ Pillow==10.3.0
 numpy==1.26.4
 requests==2.31.0
 python-dotenv==1.0.1
-
-# Fire/Smoke Detection - HuggingFace ViT 모델
-transformers==4.41.1
-torch==2.3.0
-torchvision==0.18.0
-
-# Vehicle Detection - YOLOv5 (torch.hub)
-# torch.hub.load('ultralytics/yolov5', 'yolov5s') 로 자동 다운로드
 opencv-python-headless==4.9.0.80
-pandas==2.2.2
+
+# 화재/연기/차량등화류 탐지 - RT-DETRv2 ONNX (GPU 추론)
+# onnxruntime-gpu 1.22는 CUDA 12 + cuDNN 9 세대. cuDNN은 9.8로 고정(9.24는 onnxruntime 1.22와 ABI 불일치).
+onnxruntime-gpu==1.22.0
+nvidia-cuda-runtime-cu12==12.9.79
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cufft-cu12==11.4.1.4
+nvidia-curand-cu12==10.3.10.19
+nvidia-cudnn-cu12==9.8.0.87

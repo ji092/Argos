@@ -80,10 +80,10 @@ export default function AdminDashboard() {
   }).length;
 
   const SUMMARY_CARDS = [
-    { label: '전체 CCTV', value: totalCctv, icon: '📹', color: 'var(--accent-blue)' },
-    { label: '실시간 감지', value: `${autoDetectConnected} / ${autoDetectTotal}`, icon: '🟢', color: 'var(--accent-green)' },
-    { label: '오늘 이상감지', value: todayAlerts, icon: '⚠️', color: 'var(--accent-yellow)' },
-    { label: '전체 로그', value: logsTotal, icon: '📋', color: 'var(--accent-cyan)' },
+    { label: '전체 CCTV', value: totalCctv, color: 'var(--accent-blue)' },
+    { label: '실시간 감지', value: `${autoDetectConnected} / ${autoDetectTotal}`, color: 'var(--accent-green)' },
+    { label: '오늘 이상감지', value: todayAlerts, color: 'var(--accent-yellow)' },
+    { label: '전체 로그', value: logsTotal, color: 'var(--accent-cyan)' },
   ];
 
   return (
@@ -95,21 +95,21 @@ export default function AdminDashboard() {
         {/* 헤더 */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '32px' }}>
           <div>
-            <h1 style={{ fontSize: '1.75rem', marginBottom: '6px' }}>🖥 관제 대시보드</h1>
+            <h1 style={{ fontSize: '1.75rem', marginBottom: '6px' }}>관제 대시보드</h1>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
               실시간 이상징후 모니터링 · WebSocket 알림 연동
             </p>
           </div>
           <div style={{ display: 'flex', gap: '8px' }}>
             <button onClick={fetchAll} className="btn btn-outline" style={{ padding: '8px 16px', fontSize: '0.85rem' }}>
-              🔄 새로고침
+              새로고침
             </button>
             <button
               onClick={() => api.post('/api/cctv/test-alert').then(() => alert('테스트 알림 전송됨 — 우측 상단 토스트 확인')).catch(e => alert('전송 실패: ' + e))}
               className="btn btn-outline"
               style={{ padding: '8px 16px', fontSize: '0.85rem', borderColor: '#f59e0b', color: '#f59e0b' }}
             >
-              🧪 WS 테스트
+              WS 테스트
             </button>
           </div>
         </div>
@@ -118,7 +118,6 @@ export default function AdminDashboard() {
         <div className="grid-stats">
           {SUMMARY_CARDS.map(card => (
             <div key={card.label} className="card" style={{ textAlign: 'center', padding: '24px 16px' }}>
-              <div style={{ fontSize: '2rem', marginBottom: '8px' }}>{card.icon}</div>
               <div style={{ fontSize: '2rem', fontWeight: 700, color: card.color, lineHeight: 1 }}>
                 {card.value}
               </div>
@@ -135,14 +134,14 @@ export default function AdminDashboard() {
           <div style={{ display: 'flex', flexDirection: 'column', gap: '24px' }}>
             {/* 통계 차트 */}
             <div className="card">
-              <h3 style={{ marginBottom: '20px' }}>📊 시간대별 이상징후 발생 현황</h3>
+              <h3 style={{ marginBottom: '20px' }}>시간대별 이상징후 발생 현황</h3>
               <StatsChart data={stats} />
             </div>
 
             {/* 로그 테이블 */}
             <div className="card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
-                <h3>📋 이상징후 로그</h3>
+                <h3>이상징후 로그</h3>
                 <div className="filter-bar">
                   {['', 'fire', 'smoke', 'stopped_vehicle', 'congestion'].map(type => (
                     <button
@@ -157,7 +156,7 @@ export default function AdminDashboard() {
                         color: filterType === type ? 'white' : 'var(--text-muted)',
                       }}
                     >
-                      {type === '' ? '전체' : type === 'fire' ? '🔥 화재' : type === 'smoke' ? '💨 연기' : type === 'stopped_vehicle' ? '🚗 정차' : '🚦 정체'}
+                      {type === '' ? '전체' : type === 'fire' ? '화재' : type === 'smoke' ? '연기' : type === 'stopped_vehicle' ? '정차' : '정체'}
                     </button>
                   ))}
                 </div>

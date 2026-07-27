@@ -48,6 +48,9 @@ backend/captures/
 *.sqlite3
 *.db
 
+# 방향 지도 (런타임 학습 데이터)
+backend/data/
+
 # IDE
 .vscode/
 .idea/

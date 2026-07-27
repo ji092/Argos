@@ -100,7 +100,7 @@ export default function AdminLogin() {
                 color: 'var(--accent-red)',
                 fontSize: '0.875rem',
               }}>
-                ⚠️ {error}
+                {error}
               </div>
             )}
 

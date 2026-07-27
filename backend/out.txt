@@ -1,0 +1,15 @@
+1380025 cctv=13 type=wrong_way conf=0.987 at=2026-07-23 05:33:04
+1380024 cctv=13 type=stopped_vehicle conf=0.772 at=2026-07-23 05:31:55
+1380022 cctv=13 type=stopped_vehicle conf=0.701 at=2026-07-23 05:23:38
+1380020 cctv=13 type=wrong_way conf=0.987 at=2026-07-23 05:22:04
+1380019 cctv=13 type=stopped_vehicle conf=0.719 at=2026-07-23 05:21:50
+1380018 cctv=13 type=stopped_vehicle conf=0.813 at=2026-07-23 05:20:49
+1380017 cctv=13 type=wrong_way conf=0.975 at=2026-07-23 05:20:07
+1380016 cctv=13 type=wrong_way conf=0.97 at=2026-07-23 05:03:44
+1380014 cctv=13 type=stopped_vehicle conf=0.722 at=2026-07-23 05:02:59
+1380013 cctv=13 type=wrong_way conf=0.983 at=2026-07-23 05:01:58
+1380012 cctv=13 type=stopped_vehicle conf=0.702 at=2026-07-23 05:01:40
+1380010 cctv=13 type=wrong_way conf=0.977 at=2026-07-23 04:59:20
+1380008 cctv=13 type=wrong_way conf=0.834 at=2026-07-23 04:51:26
+1380006 cctv=13 type=stopped_vehicle conf=0.764 at=2026-07-23 04:42:11
+1380005 cctv=13 type=stopped_vehicle conf=0.702 at=2026-07-23 04:38:53

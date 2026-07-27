@@ -74,6 +74,8 @@ a { color: var(--accent-blue); text-decoration: none; }
 .badge-smoke     { background: #f1f5f9; color: #475569; }
 .badge-stopped   { background: #fef9c3; color: #b45309; }
 .badge-congestion { background: #dbeafe; color: #1d4ed8; }
+.badge-danger    { background: #fee2e2; color: #dc2626; }
+.badge-wrongway  { background: #fee2e2; color: #dc2626; }
 
 .input {
   width: 100%; padding: 10px 14px;

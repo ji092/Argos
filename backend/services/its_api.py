@@ -16,26 +16,56 @@ GYEONGBU_BBOX = {
 }
 
 
+def _request_with_key(api_key: str) -> list[dict] | None:
+    """주어진 키로 호출. 성공 시 원본 item 리스트, 실패(호출량 소진 포함)면 None."""
+    params = {
+        "apiKey": api_key,
+        "type": "json",
+        "cctvType": "1",   # 1: 고속도로, 2: 터널
+        **GYEONGBU_BBOX,
+        "getType": "json",
+    }
+
+    url = f"{Config.ITS_API_BASE_URL}{ITS_CCTV_ENDPOINT}"
+    response = requests.get(url, params=params, timeout=3)
+    response.raise_for_status()
+    data = response.json()
+
+    header = data.get("response", {}).get("header", {})
+    result_code = str(header.get("resultCode", "")).strip()
+    # 호출량 소진 등 API 자체 오류는 HTTP 200으로 오면서 header에 실패 코드가 담겨 온다.
+    if header and result_code not in ("", "00", "000"):
+        logger.warning(f"ITS API 오류 응답: code={result_code} msg={header.get('resultMsg')}")
+        return None
+
+    return data.get("response", {}).get("data", [])
+
+
 def fetch_gyeongbu_cctv() -> list[dict]:
-    if not Config.ITS_API_KEY or Config.ITS_API_KEY == "your_its_api_key_here":
+    keys = [k for k in (Config.ITS_API_KEY, Config.ITS_API_KEY_2)
+            if k and k != "your_its_api_key_here"]
+    if not keys:
         logger.warning("ITS API 키 미설정 - 샘플 데이터 사용")
         return []
 
+    items = None
+    for i, key in enumerate(keys, start=1):
+        try:
+            items = _request_with_key(key)
+            if items is not None:
+                if i > 1:
+                    logger.warning(f"ITS API {i}번째 키로 대체 호출 성공")
+                break
+            logger.warning(f"ITS API {i}번째 키 호출량 소진 추정 — 다음 키로 재시도")
+        except requests.RequestException as e:
+            logger.error(f"ITS API 호출 실패 ({i}번째 키): {e}")
+        except Exception as e:
+            logger.error(f"ITS API 파싱 오류 ({i}번째 키): {e}")
+
+    if items is None:
+        return []
+
     try:
-        params = {
-            "apiKey": Config.ITS_API_KEY,
-            "type": "json",
-            "cctvType": "1",   # 1: 고속도로, 2: 터널
-            **GYEONGBU_BBOX,
-            "getType": "json",
-        }
-
-        url = f"{Config.ITS_API_BASE_URL}{ITS_CCTV_ENDPOINT}"
-        response = requests.get(url, params=params, timeout=3)
-        response.raise_for_status()
-        data = response.json()
-
-        items = data.get("response", {}).get("data", [])
         result = []
         for item in items:
             # API 버전마다 키 대소문자가 다를 수 있어 양쪽 시도
@@ -68,9 +98,6 @@ def fetch_gyeongbu_cctv() -> list[dict]:
         logger.info(f"경부고속도로 CCTV {len(result)}개 수신")
         return result
 
-    except requests.RequestException as e:
-        logger.error(f"ITS API 호출 실패: {e}")
-        return []
     except Exception as e:
         logger.error(f"ITS API 파싱 오류: {e}")
         return []

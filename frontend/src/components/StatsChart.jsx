@@ -20,10 +20,12 @@ ChartJS.register(
 );
 
 const TYPE_STYLE = {
-  fire:            { label: '🔥 화재',     color: 'rgba(239,68,68,0.8)',    border: 'rgba(239,68,68,1)' },
-  smoke:           { label: '💨 연기',     color: 'rgba(148,163,184,0.7)',  border: 'rgba(148,163,184,1)' },
-  stopped_vehicle: { label: '🚗 정차차량', color: 'rgba(245,158,11,0.8)',   border: 'rgba(245,158,11,1)' },
-  congestion:      { label: '🚦 차량정체', color: 'rgba(249,115,22,0.8)',   border: 'rgba(249,115,22,1)' },
+  fire:            { label: '화재',     color: 'rgba(239,68,68,0.8)',    border: 'rgba(239,68,68,1)' },
+  smoke:           { label: '연기',     color: 'rgba(148,163,184,0.7)',  border: 'rgba(148,163,184,1)' },
+  stopped_vehicle: { label: '정차차량', color: 'rgba(245,158,11,0.8)',   border: 'rgba(245,158,11,1)' },
+  danger_stopped:  { label: '위험정차', color: 'rgba(220,38,38,0.8)',    border: 'rgba(220,38,38,1)' },
+  congestion:      { label: '차량정체', color: 'rgba(249,115,22,0.8)',   border: 'rgba(249,115,22,1)' },
+  wrong_way:       { label: '이상주행', color: 'rgba(168,85,247,0.8)',   border: 'rgba(168,85,247,1)' },
 };
 
 function formatHour(hour) {

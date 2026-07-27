@@ -60,12 +60,8 @@ def get_stats():
     from sqlalchemy import func, text
     from models.db import db
 
-    # 날짜 무관, 시간대(0~23)만으로 집계
-    engine_name = db.engine.dialect.name
-    if engine_name == "postgresql":
-        hour_expr = func.to_char(DetectionLog.detected_at, "HH24").label("hour")
-    else:
-        hour_expr = func.strftime("%H", DetectionLog.detected_at).label("hour")
+    # 날짜 무관, 시간대(0~23)만으로 집계 (TiDB/MySQL)
+    hour_expr = func.date_format(DetectionLog.detected_at, "%H").label("hour")
 
     stats = (
         db.session.query(
